@@ -1,11 +1,7 @@
 # Paved Road Platform
 
-A local-first platform-engineering portfolio project: scaffold a service, test and
+A local-first platform-engineering project: scaffold a service, test and
 containerize it, then deploy it to Kubernetes through GitOps.
-
-> **Project status:** initial implementation. Treat this as a personal project in
-> progress. Add it to your resume only after you have run the end-to-end flow,
-> verified the failure/recovery exercise, and can explain the parts you claim.
 
 ## Developer journey
 
@@ -128,7 +124,7 @@ from the included skeleton and registers its catalog entry. It does not
 automatically create an Argo CD Application; use the local bootstrap script
 with the generated repository URL for the demo deployment.
 
-## Demonstration checklist
+## Demo workflow
 
 - Start from a clean clone and follow the setup instructions.
 - Show a generated service repository and its catalog entry.
@@ -138,18 +134,3 @@ with the generated repository URL for the demo deployment.
   status/events, and recover by reverting the Git change.
 - Record what you measured and the environment. Do not describe local-demo
   results as production results.
-
-## Next improvements
-
-1. Run the clean-clone flow and fix any setup issues.
-2. Add one admission policy (for example, require non-root containers).
-3. Add a small service dashboard or a measured SLI only if it answers a real
-   operational question.
-4. Add an optional, short-lived AKS or EKS deployment only if it is useful for
-   target roles and you can manage its cost.
-
-## Acknowledgements
-
-This project is independently assembled as a learning and portfolio project.
-The [Azure AKS platform engineering sample](https://github.com/Azure-Samples/aks-platform-engineering)
-is an architecture reference, not code claimed as original work.
