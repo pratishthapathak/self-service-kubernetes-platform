@@ -1,0 +1,75 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: paved-road-python-service
+  title: Paved Road Python Service
+  description: Create a tested Python service with a container and Kubernetes manifests.
+spec:
+  owner: user:default/guest
+  type: service
+  parameters:
+    - title: Service details
+      required:
+        - name
+        - description
+        - owner
+        - githubOwner
+      properties:
+        name:
+          title: Service name
+          type: string
+          maxLength: 63
+          pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          description: Lowercase letters, digits, and hyphens.
+        description:
+          title: Description
+          type: string
+        owner:
+          title: Catalog owner
+          type: string
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter:
+              kind: Group
+          description: Backstage entity reference, for example group:default/platform.
+        githubOwner:
+          title: GitHub owner
+          type: string
+          pattern: '^[A-Za-z0-9_.-]+$'
+          description: GitHub user or organization that will own the new repository.
+  steps:
+    - id: fetch
+      name: Generate the service
+      action: fetch:template
+      input:
+        url: ./skeleton
+        copyWithoutRender:
+          - .github/workflows/ci.yml
+        values:
+          name: ${{ parameters.name }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          githubOwner: ${{ parameters.githubOwner }}
+    - id: publish
+      name: Publish the repository
+      action: publish:github
+      input:
+        allowedHosts:
+          - github.com
+        description: ${{ parameters.description }}
+        repoUrl: github.com?owner=${{ parameters.githubOwner }}&repo=${{ parameters.name }}
+        defaultBranch: main
+        repoVisibility: public
+    - id: register
+      name: Register the service
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+  output:
+    links:
+      - title: GitHub repository
+        url: ${{ steps.publish.output.remoteUrl }}
+      - title: Backstage catalog
+        icon: catalog
+        entityRef: ${{ steps.register.output.entityRef }}
